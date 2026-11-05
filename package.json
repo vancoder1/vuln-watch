@@ -1,0 +1,26 @@
+{
+  "name": "vuln-watch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A GitHub Action that checks the server software and copied-in libraries you run against CISA KEV, NVD and OSV, and keeps one GitHub issue per finding.",
+  "keywords": ["github-action", "security", "vulnerability", "cve", "cisa-kev", "nvd", "osv"],
+  "license": "MIT",
+  "author": "Ivan Zaporozhets",
+  "homepage": "https://github.com/vancoder1/vuln-watch#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vancoder1/vuln-watch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vancoder1/vuln-watch/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "dry-run": "node src/main.js --dry-run",
+    "example": "node src/main.js --dry-run --inventory examples/inventory.json"
+  }
+}

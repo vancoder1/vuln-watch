@@ -1,0 +1,29 @@
+name: vuln-watch
+description: Check the server software and copied-in libraries you run against CISA KEV, NVD and OSV. Findings become GitHub issues.
+author: Ivan Zaporozhets
+
+branding:
+  icon: shield
+  color: red
+
+inputs:
+  inventory:
+    description: Path to your inventory file, relative to the repository root.
+    required: false
+    default: inventory.json
+  github-token:
+    description: "Token that reads and writes this repository's issues. The job needs `issues: write`."
+    required: false
+    default: ${{ github.token }}
+  nvd-api-key:
+    description: Optional NVD API key. Without one, NVD calls are spaced 6.5 seconds apart.
+    required: false
+    default: ''
+  dry-run:
+    description: Check and plan, but write nothing to issues. The plan goes to the job summary.
+    required: false
+    default: 'false'
+
+runs:
+  using: node24
+  main: src/main.js

@@ -1,0 +1,11 @@
+# The workflows pin actions by commit SHA; this keeps those pins current.
+# There are no npm dependencies to update: vuln-watch uses only Node built-ins.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

@@ -1,0 +1,32 @@
+name: vuln-watch
+
+on:
+  schedule:
+    - cron: '23 13 * * *' # daily; off the hour, because GitHub delays top-of-the-hour runs the most
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Check only, write nothing to issues
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: vuln-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: vancoder1/vuln-watch@v1
+        with:
+          dry-run: ${{ inputs.dry-run || false }}
+          nvd-api-key: ${{ secrets.NVD_API_KEY }} # optional

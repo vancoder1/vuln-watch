@@ -1,0 +1,72 @@
+{
+  "$comment": "An example: a PHP web app on a Linux server, with two JavaScript libraries copied into its repository. notify is empty here; put your GitHub login in it so the issues are assigned to you. Every field is described in the README under 'The inventory'.",
+  "settings": {
+    "notify": [],
+    "kevLookbackDays": 30,
+    "staleAfterDays": 90,
+    "heartbeatWeekday": 1
+  },
+  "systems": [
+    {
+      "id": "web",
+      "name": "Example app",
+      "description": "A PHP application on a Linux server",
+      "components": [
+        {
+          "id": "web-php",
+          "name": "PHP",
+          "version": "8.2.20",
+          "checkedOn": "2026-11-01",
+          "cpe": "cpe:2.3:a:php:php",
+          "releaseLine": { "product": "php", "cycle": "8.2" },
+          "kev": { "vendor": "^PHP( Group)?$", "product": "^(PHP|FastCGI Process Manager.*)$" },
+          "ignore": [
+            { "id": "CVE-2007-3205", "reason": "Disputed 2007 parse_str() report that NVD marks as affecting every PHP version, fixed or not." }
+          ],
+          "check": "On the server: `php -v`.",
+          "fix": "Update PHP through your distribution or hosting panel, then run `php -v` again."
+        },
+        {
+          "id": "web-mysql",
+          "name": "MySQL",
+          "note": "No exact version recorded yet, so only CISA's exploited list is checked, by name.",
+          "cpe": "cpe:2.3:a:oracle:mysql",
+          "releaseLine": { "product": "mysql", "cycle": "8.4" },
+          "kev": { "vendor": "^Oracle$", "product": "^MySQL" },
+          "check": "On the server: `mysql --version`, or `SELECT VERSION();`."
+        },
+        {
+          "id": "web-apache",
+          "name": "Apache HTTP Server",
+          "cpe": "cpe:2.3:a:apache:http_server",
+          "releaseLine": { "product": "apache-http-server", "cycle": "2.4" },
+          "kev": { "vendor": "^Apache$", "product": "^(HTTP Server|Apache)$" },
+          "check": "On the server: `httpd -v` or `apache2 -v`."
+        },
+        {
+          "id": "web-openssh",
+          "name": "OpenSSH (OS package)",
+          "note": "Distributions ship fixes under the old version number, so version matching would raise false alarms. Only CISA's exploited list is checked; keep the OS's security updates automatic.",
+          "kev": { "vendor": "^OpenBSD$", "product": "^OpenSSH" },
+          "check": "On the server: `ssh -V`."
+        },
+        {
+          "id": "web-jquery",
+          "name": "jQuery (assets/js/jquery.min.js)",
+          "version": "1.11.3",
+          "checkedOn": "2026-11-01",
+          "package": { "ecosystem": "npm", "name": "jquery" },
+          "fix": "Copied into the repository, so Dependabot cannot see it. jQuery 1.x to 3.x is a breaking upgrade: load jQuery Migrate alongside it and test the pages that use it."
+        },
+        {
+          "id": "web-tinymce",
+          "name": "TinyMCE (assets/vendor/tinymce/)",
+          "version": "4.7.13",
+          "checkedOn": "2026-11-01",
+          "package": { "ecosystem": "npm", "name": "tinymce" },
+          "fix": "Replace the copied folder with a maintained release."
+        }
+      ]
+    }
+  ]
+}
